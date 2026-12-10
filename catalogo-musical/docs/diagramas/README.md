@@ -1,3 +1,5 @@
+### `docs/diagramas/README.md`
+```markdown
 # Diagramas
 
-Arquivos sugeridos: `mer.png`, `der.png` e os arquivos editáveis utilizados.
+Diretório destinado à exportação visual (`.png` ou `.svg`) dos diagramas MER e DER gerados via Mermaid, draw.io ou Engenharia Reversa do MySQL Workbench (`Database > Reverse Engineer`).
