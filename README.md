@@ -1,89 +1,133 @@
-Markdown# Atividade em Aula — Exercícios Introdutórios de Banco de Dados
 
-Repositório desenvolvido para praticar os fundamentos de **Banco de Dados Relacional** e **SQL** (DDL, DML e DQL), percorrendo todo o ciclo de desenvolvimento: levantamento de requisitos, regras de negócio, modelagem conceitual (MER), modelagem lógica (DER), definição de chaves (PK/FK), criação das estruturas, carga de dados fictícios, consultas analíticas e registro de evidências.
+
+# 🗄️ Banco de Dados Relacional & SQL
+### Atividade em Aula — Exercícios Introdutórios de Modelagem e Manipulação de Dados
+
+![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-DDL%20%7C%20DML%20%7C%20DQL-orange?style=for-the-badge)
+![Mermaid](https://img.shields.io/badge/Diagramas-Mermaid-FF3670?style=for-the-badge&logo=mermaid&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen?style=for-the-badge)
+
+*Repositório dedicado à prática completa de modelagem conceitual (MER), modelagem lógica (DER), definição de integridade referencial e escrita de scripts SQL executáveis em MySQL.*
+
+[Sobre](#-sobre-a-atividade) •
+[Projetos](#-exercícios-desenvolvidos) •
+[Estrutura](#-estrutura-do-repositório) •
+[Como Executar](#-como-executar-os-scripts) •
+[Uso de IA](#-uso-de-ia-e-revisão-técnica)
+
+</div>
 
 ---
 
-## Escopo e Entregáveis por Exercício
+## 📌 Sobre a Atividade
 
-Para cada cenário proposto, foram produzidos os seguintes artefatos:
+Esta atividade consolida a jornada de transformação de regras de negócio do mundo real em um **modelo de dados relacional consistente e funcional**. Cada módulo foi desenvolvido passando por todas as etapas de engenharia de dados:
 
-1. **MER (Modelo Entidade-Relacionamento):** identificação das entidades, atributos e cardinalidades (`docs/mer.md`).
-2. **DER (Diagrama Entidade-Relacionamento):** mapeamento lógico com chaves primárias, estrangeiras e tipos de dados (`docs/der.md`).
-3. **Definição de Chaves e Restrições:** configuração de `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, `DEFAULT`, `CHECK` e `NOT NULL`.
-4. **Script DDL (`sql/01_ddl.sql`):** criação do banco de dados e das tabelas.
-5. **Script DML (`sql/02_dml.sql`):** população das tabelas com dados fictícios (`INSERT INTO`) e testes de atualização (`UPDATE`) e exclusão (`DELETE`).
-6. **Consultas DQL (`sql/03_dql.sql`):** resolução de 5 consultas envolvendo filtros (`WHERE`), ordenação (`ORDER BY`), junções (`INNER JOIN` / `LEFT JOIN`) e agregações (`GROUP BY`, `HAVING`, `COUNT`, `SUM`, `AVG`).
-7. **Evidências de Execução (`docs/evidencias/`):** capturas de tela da execução dos scripts e dos diagramas gerados no MySQL.
+- [x] **Levantamento de Requisitos & Regras de Negócio** (`requisitos.md` e `regras-de-negocio.md`)
+- [x] **Modelagem Conceitual (MER)** — Entidades, atributos e cardinalidades (`mer.md`)
+- [x] **Modelagem Lógica (DER)** — Mapeamento de chaves `PK`, `FK`, `UNIQUE`, `CHECK` e `DEFAULT` (`der.md`)
+- [x] **Implementação Física (`01_ddl.sql`)** — Criação dos schemas, tabelas e constraints
+- [x] **Carga e Manipulação (`02_dml.sql`)** — Massa de dados fictícia (`INSERT`) e testes de `UPDATE` e `DELETE`
+- [x] **Consultas Analíticas (`03_dql.sql`)** — Resolução de 5 cenários de negócio com `JOIN`, `GROUP BY` e `HAVING`
+- [x] **Evidências & Diagramas** — Prints da execução no MySQL e engenharia reversa (`docs/evidencias/`)
 
 ---
 
-## Estrutura do Repositório
+## 📂 Exercícios Desenvolvidos
+
+| Módulo | Domínio / Tema | Schema MySQL | Entidades Modeladas |
+| :--- | :--- | :--- | :--- |
+| 🎵 **[`catalogo-musical/`](./catalogo-musical)** | **Catálogo Musical** | `catalogo_musical` | `artista`, `genero`, `album`, `faixa` |
+| 🏥 **[`clinica/`](./clinica)** | **Clínica Médica** | `clinica_medica` | `especialidade`, `medico`, `paciente`, `consulta` |
+| 🗳️ **[`eleição/`](./eleição)** | **Processo Eleitoral Fictício** | `eleicao_ficticia` | `cargo`, `partido`, `candidato`, `eleitor`, `voto` |
+
+> **Nota Académica:** Todos os dados inseridos nos scripts DML (nomes, documentos, títulos eleitorais, CRMs, telefones e votos) são **100% fictícios**, elaborados exclusivamente para fins educacionais.
+
+---
+
+## 🗂️ Estrutura do Repositório
+
+Todos os exercícios seguem uma arquitetura padronizada para facilitar a leitura, manutenção e avaliação:
 
 ```text
-.
-├── README.md
-├── catalogo-musical/
-│   ├── docs/
-│   │   ├── diagramas/
-│   │   ├── evidencias/
-│   │   ├── prompts/
-│   │   ├── der.md
-│   │   ├── mer.md
-│   │   ├── regras-de-negocio.md
-│   │   └── requisitos.md
-│   └── sql/
-│       ├── 01_ddl.sql
-│       ├── 02_dml.sql
-│       └── 03_dql.sql
-├── clinica/
-│   ├── README.md
-│   ├── docs/
-│   └── sql/
-├── eleição/
-│   ├── README.md
-│   ├── docs/
-│   └── sql/
-└── revendedora/          # (caso incluído no repositório)
-    ├── README.md
-    ├── docs/
-    └── sql/
+📦 repositorio-banco-de-dados
+ ┣ 📜 README.md
+ ┣ 📂 catalogo-musical
+ ┃ ┣ 📂 docs
+ ┃ ┃ ┣ 📂 diagramas         # Exportações visuais do DER (Workbench / Mermaid)
+ ┃ ┃ ┣ 📂 evidencias        # Prints de execução dos scripts e consultas
+ ┃ ┃ ┣ 📂 prompts           # Prompts documentados usados na geração de dados
+ ┃ ┃ ┣ 📜 der.md            # Diagrama Entidade-Relacionamento (Lógico)
+ ┃ ┃ ┣ 📜 mer.md            # Modelo Entidade-Relacionamento (Conceitual)
+ ┃ ┃ ┣ 📜 regras-de-negocio.md
+ ┃ ┃ ┗ 📜 requisitos.md
+ ┃ ┗ 📂 sql
+ ┃   ┣ 📜 01_ddl.sql        # Criação do banco, tabelas, PKs, FKs e constraints
+ ┃   ┣ 📜 02_dml.sql        # Carga de dados fictícios + testes de UPDATE/DELETE
+ ┃   ┗ 📜 03_dql.sql        # 5 consultas DQL (SELECT, JOIN, GROUP BY, HAVING)
+ ┣ 📂 clinica
+ ┃ ┣ 📜 README.md
+ ┃ ┣ 📂 docs/ ...
+ ┃ ┗ 📂 sql/ ...
+ ┗ 📂 eleição
+   ┣ 📜 README.md
+   ┣ 📂 docs/ ...
+   ┗ 📂 sql/ ...
+
+```
 
 ---
 
-Pasta,Tema,Banco de Dados,Tabelas Principais
-catalogo-musical/,Catálogo Musical,catalogo_musical,"artista, genero, album, faixa"
-clinica/,Clínica Médica,clinica_medica,"especialidade, medico, paciente, consulta"
-eleição/,Processo Eleitoral Fictício,eleicao_ficticia,"cargo, partido, candidato, eleitor, voto"
+## 🚀 Como Executar os Scripts
 
-## Como Executar os Scripts
-Abra o MySQL Workbench, phpMyAdmin (XAMPP) ou Terminal MySQL (versão 8.0.16 ou superior para validação efetiva das restrições CHECK).
+### Pré-requisitos
 
-Acesse a pasta sql/ do exercício desejado e execute os scripts rigorosamente nesta ordem:
+* **MySQL Server 8.0.16+** *(necessário para aplicação efetiva das restrições `CHECK`)*
+* **MySQL Workbench**, **phpMyAdmin (XAMPP)** ou **MySQL CLI**
 
-* 01_ddl.sql — Cria o banco de dados e toda a estrutura relacional.
+### Passo a passo
 
-* 02_dml.sql — Insere a massa de dados fictícia e executa os testes de UPDATE e DELETE.
+1. **Clone este repositório:**
+```bash
+git clone [https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git](https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git)
+cd SEU-REPOSITORIO
 
-* 03_dql.sql — Executa as 5 consultas de análise de dados.
+```
 
-Uso de Inteligência Artificial e Revisão Técnica
-Finalidade: A IA foi utilizada como apoio na geração de massa de dados fictícia (INSERT INTO) e na estruturação inicial dos scripts.
 
-Documentação: Os prompts empregados em cada exercício estão registrados em docs/prompts/.
+2. **Execute os scripts SQL na ordem exata** dentro da pasta `sql/` do exercício escolhido:
+| Ordem | Arquivo | Categoria | O que faz |
+| --- | --- | --- | --- |
+| **1º** | `01_ddl.sql` | **DDL** | Cria o banco de dados, tabelas, chaves (`PK`/`FK`) e restrições. |
+| **2º** | `02_dml.sql` | **DML** | Insere os registros fictícios e valida operações de `UPDATE` e `DELETE`. |
+| **3º** | `03_dql.sql` | **DQL** | Executa as 5 consultas de extração e análise de dados. |
 
-Revisão e Validação: Todos os modelos e scripts passaram por revisão manual de:
 
-Integridade referencial entre chaves primárias (PK) e estrangeiras (FK);
 
-Restrições de unicidade (UNIQUE), valores padrão (DEFAULT) e regras de domínio (CHECK);
+---
 
-Tipos de dados adequados a cada atributo (INT, VARCHAR, DECIMAL, DATE, DATETIME, BOOLEAN);
+## 🤖 Uso de IA e Revisão Técnica
 
-Execução limpa e sem erros diretamente no MySQL.
+Em conformidade com as diretrizes da atividade, ferramentas de Inteligência Artificial foram utilizadas como apoio para gerar massas de dados fictícias coerentes e acelerar a escrita dos comandos `INSERT INTO`.
 
-Ferramentas Utilizadas
-SGBD / Cliente SQL: MySQL 8.0+ / MySQL Workbench / phpMyAdmin
+* **Transparência:** Todos os prompts utilizados estão documentados na pasta `docs/prompts/` de cada projeto.
+* **Auditoria Manual:** Cada script gerado passou por validação técnica rigorosa cobrindo:
+* ✔️ Integridade referencial entre `PRIMARY KEY` e `FOREIGN KEY`;
+* ✔️ Prevenção de duplicidades com `UNIQUE` simples e compostas;
+* ✔️ Regras de domínio aplicadas via `CHECK` e valores padrão com `DEFAULT`;
+* ✔️ Tipagem adequada (`INT`, `VARCHAR`, `DECIMAL`, `DATE`, `DATETIME`, `BOOLEAN`);
+* ✔️ Execução limpa e sem erros de sintaxe ou restrição no MySQL 8.0+.
 
-Modelagem e Diagramação: Mermaid / draw.io / Engenharia Reversa do MySQL Workbench
 
+
+---
+
+## 🛠️ Ferramentas Utilizadas
+
+* **SGBD:** MySQL 8.0+
+* **Clientes SQL:** MySQL Workbench & phpMyAdmin
+* **Diagramação:** Mermaid.js & Engenharia Reversa EER
+* **Versionamento:** Git & GitHub
+
+---
