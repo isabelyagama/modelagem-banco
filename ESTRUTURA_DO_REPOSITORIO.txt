@@ -1,3 +1,4 @@
+//Estrutura geral do repositório
 database-exercicios-introdutorios/
 ├── .github/
 │   └── ISSUE_TEMPLATE/
