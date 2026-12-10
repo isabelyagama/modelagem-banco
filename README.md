@@ -50,12 +50,13 @@ Para cada cenário proposto, foram produzidos os seguintes artefatos:
     └── sql/
 
 ---
+
 Pasta,Tema,Banco de Dados,Tabelas Principais
 catalogo-musical/,Catálogo Musical,catalogo_musical,"artista, genero, album, faixa"
 clinica/,Clínica Médica,clinica_medica,"especialidade, medico, paciente, consulta"
 eleição/,Processo Eleitoral Fictício,eleicao_ficticia,"cargo, partido, candidato, eleitor, voto"
 
-Como Executar os Scripts
+## Como Executar os Scripts
 Abra o MySQL Workbench, phpMyAdmin (XAMPP) ou Terminal MySQL (versão 8.0.16 ou superior para validação efetiva das restrições CHECK).
 
 Acesse a pasta sql/ do exercício desejado e execute os scripts rigorosamente nesta ordem:
@@ -86,7 +87,3 @@ SGBD / Cliente SQL: MySQL 8.0+ / MySQL Workbench / phpMyAdmin
 
 Modelagem e Diagramação: Mermaid / draw.io / Engenharia Reversa do MySQL Workbench
 
-Versionamento: Git e GitHub
-
-
-Se você também quiser o exercício da **Revendedora de Carros** no mesmo padrão para completar os 4 tópicos citados no enunciado original, é só avisar!
