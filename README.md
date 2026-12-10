@@ -48,6 +48,8 @@ Para cada cenário proposto, foram produzidos os seguintes artefatos:
     ├── README.md
     ├── docs/
     └── sql/
+
+---
 Pasta,Tema,Banco de Dados,Tabelas Principais
 catalogo-musical/,Catálogo Musical,catalogo_musical,"artista, genero, album, faixa"
 clinica/,Clínica Médica,clinica_medica,"especialidade, medico, paciente, consulta"
