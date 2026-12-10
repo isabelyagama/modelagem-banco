@@ -1,4 +1,4 @@
-# Guia de desenvolvimento e versionamento
+# Guia de desenvolvimento e versionamento do professor
 
 ## Commits sugeridos
 ```bash
